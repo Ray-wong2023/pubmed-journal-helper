@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "PubMed 期刊助手",
+  "version": "1.0.0",
+  "description": "在 PubMed 页面显示影响因子、JCR 分区、中科院分区、Top、综述与预警标记。完全本地运行，无需登录。",
+  "minimum_chrome_version": "94",
+  "permissions": ["storage", "unlimitedStorage"],
+  "host_permissions": [
+    "https://pubmed.ncbi.nlm.nih.gov/*",
+    "https://icite.od.nih.gov/*"
+  ],
+  "background": {
+    "service_worker": "src/background/sw.js"
+  },
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "PubMed 期刊助手",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_page": "src/options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["https://pubmed.ncbi.nlm.nih.gov/*"],
+      "js": [
+        "src/common/util.js",
+        "src/common/settings.js",
+        "src/content/pubmed.js"
+      ],
+      "css": ["src/content/pubmed.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["https://pubmed.ncbi.nlm.nih.gov/*"]
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>设置 — PubMed 期刊助手</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <header class="page-head">
+    <div class="wrap">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="">
+        <div>
+          <h1>PubMed 期刊助手</h1>
+          <p class="sub">影响因子 · JCR 分区 · 中科院分区 · Top · 综述 · 预警</p>
+        </div>
+      </div>
+      <div class="head-actions">
+        <button type="button" class="btn" id="openNotes">文献库</button>
+        <span class="saved" id="savedTip">已保存</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="card">
+      <h2>显示内容</h2>
+      <p class="desc">控制列表页徽章与详情页面板中展示的字段。</p>
+      <div class="grid">
+        <label class="check"><input type="checkbox" data-key="showIF"> 影响因子</label>
+        <label class="check"><input type="checkbox" data-key="showJCR"> JCR 分区</label>
+        <label class="check"><input type="checkbox" data-key="showCAS"> 中科院分区</label>
+        <label class="check"><input type="checkbox" data-key="showTop"> Top 期刊</label>
+        <label class="check"><input type="checkbox" data-key="showReview"> 综述标记</label>
+        <label class="check"><input type="checkbox" data-key="showWarn"> 预警标记</label>
+        <label class="check"><input type="checkbox" data-key="showWos"> WoS 收录索引</label>
+        <label class="check"><input type="checkbox" data-key="showCitations"> 引用数（iCite）</label>
+        <label class="check"><input type="checkbox" data-key="showMissing"> 未收录提示</label>
+        <label class="check"><input type="checkbox" data-key="enabled"> 启用插件（刷新页面生效）</label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>外观</h2>
+      <div class="row">
+        <label class="field">
+          <span>配色</span>
+          <select data-key="colorScheme">
+            <option value="classic">经典（实色徽章）</option>
+            <option value="soft">柔和（浅底彩字）</option>
+            <option value="mono">单色</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>密度</span>
+          <select data-key="density">
+            <option value="normal">标准</option>
+            <option value="compact">紧凑</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>高亮颜色</span>
+          <input type="color" data-key="highlightColor">
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>页面功能</h2>
+      <div class="grid">
+        <label class="check"><input type="checkbox" data-key="sortToolbar"> 列表页排序工具栏</label>
+        <label class="check"><input type="checkbox" data-key="filterToolbar"> 列表页筛选工具栏</label>
+        <label class="check"><input type="checkbox" data-key="articlePanel"> 详情页期刊面板</label>
+        <label class="check"><input type="checkbox" data-key="notesEnabled"> 笔记 / 标签 / 高亮</label>
+      </div>
+      <p class="desc">排序与筛选只作用于当前已加载的结果页（PubMed 分页由服务器控制）。</p>
+    </section>
+
+    <section class="card">
+      <h2>全文链接</h2>
+      <p class="desc">
+        自定义全文入口，显示在文献详情页的期刊面板中。可用占位符：
+        <code>{doi}</code> <code>{pmid}</code> <code>{title}</code>。
+        插件本身不提供全文下载，链接由你自行配置。
+      </p>
+      <div id="linkList" class="link-list"></div>
+      <button type="button" class="btn" id="addLink">+ 添加链接</button>
+    </section>
+
+    <section class="card">
+      <h2>数据管理</h2>
+      <div class="data-info" id="dataInfo">正在读取…</div>
+      <p class="desc">
+        内置库由公开数据合并生成：Clarivate JCR 2025（影响因子 / JCR 分区）、中科院分区表 2026、
+        分区表 2025（综述 / OA）、国际期刊预警名单 2025、NLM J_Entrez（期刊缩写映射）。
+      </p>
+      <div class="row">
+        <button type="button" class="btn primary" id="openSetup">数据导入向导</button>
+        <button type="button" class="btn" id="importJson">导入 JSON</button>
+        <button type="button" class="btn" id="importCsv">导入 CSV 补丁</button>
+        <button type="button" class="btn" id="exportJson">导出当前数据</button>
+        <button type="button" class="btn danger" id="resetData">恢复内置数据</button>
+      </div>
+      <input type="file" id="fileInput" accept=".json,.csv,text/csv,application/json" hidden>
+      <p class="desc" id="importTip"></p>
+      <details class="csv-help">
+        <summary>CSV 格式说明</summary>
+        <pre>journal,issn,if,jcr,cas,top,review,warn,wos
+NATURE COMMUNICATIONS,2041-1723,18.1,Q1,1,1,0,,SCIE</pre>
+        <p>表头可识别：journal / issn / eissn / if / jcr / cas / top / review / warn / wos / medabbr。
+        导入后以自定义数据为准，直到点击「恢复内置数据」。</p>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>关于</h2>
+      <p class="desc">
+        本地运行的独立实现，不联网查询期刊信息、不需要登录、不上传任何数据。
+        影响因子（Impact Factor）为科睿唯安注册商标，相关数据版权归原权利人；
+        本工具仅供个人科研阅读辅助，请勿分发或商用。
+      </p>
+      <p class="desc" id="aboutVersion"></p>
+    </section>
+  </main>
+
+  <script src="../common/util.js"></script>
+  <script src="../common/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

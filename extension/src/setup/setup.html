@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>数据导入向导 — PubMed 期刊助手</title>
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <header class="page-head">
+    <div class="wrap">
+      <div class="brand">
+        <img src="../../icons/icon48.png" alt="">
+        <div>
+          <h1>数据导入向导</h1>
+          <p class="sub">用你自己的 JCR / 分区表文件，在本地生成期刊库</p>
+        </div>
+      </div>
+      <div class="head-actions">
+        <span class="saved" id="savedTip">已保存</span>
+        <a class="btn" href="../options/options.html">设置</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="card notice">
+      <h2>为什么需要自己导入</h2>
+      <p>
+        影响因子（JCR）与中科院分区表都是授权数据库，随插件公开分发属于再分发，不合规。
+        本插件因此<b>不内置完整数据</b>，只附带少量示例期刊。
+      </p>
+      <p>
+        请从你所在机构已有权限的渠道导出 CSV（图书馆的 JCR 平台、分区表官网/校内镜像），
+        在本页选择文件即可。所有解析都在你的浏览器里完成，<b>不会上传任何文件</b>。
+      </p>
+      <p class="dim">
+        没有数据也能先用：插件内置约 50 本示例期刊，其余显示「未收录」。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>第一步：选择文件</h2>
+
+      <div class="slot" id="slotJcr">
+        <input type="file" id="fileJcr" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+        <div class="slot-main">
+          <div class="slot-title">JCR 导出文件 <span class="tag-req">用于影响因子</span></div>
+          <div class="slot-desc">
+            CSV / TSV。需要包含：期刊名、ISSN、影响因子、分区（Quartile）。
+            支持 Clarivate 原始导出与「Journal,ISSN,EISSN,Web of Science,IF(2025),Category_1,IF Quartile…」等常见表头。
+          </div>
+          <div class="slot-file" id="nameJcr">未选择</div>
+        </div>
+        <button type="button" class="btn" data-pick="fileJcr">选择文件</button>
+      </div>
+
+      <div class="slot" id="slotCas">
+        <input type="file" id="fileCas" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden>
+        <div class="slot-main">
+          <div class="slot-title">中科院分区表导出 <span class="tag-opt">用于分区 / Top / 综述</span></div>
+          <div class="slot-desc">
+            CSV / TSV。需要包含：期刊名、ISSN、大类分区（1–4 区）；可选 Top、综述、大类名称。
+            多年份表会自动取最新一年。
+          </div>
+          <div class="slot-file" id="nameCas">未选择</div>
+        </div>
+        <button type="button" class="btn" data-pick="fileCas">选择文件</button>
+      </div>
+
+      <div class="slot" id="slotNlm">
+        <input type="file" id="fileNlm" accept=".txt,text/plain" hidden>
+        <div class="slot-main">
+          <div class="slot-title">NLM 期刊列表 <span class="tag-opt">可选，但强烈建议</span></div>
+          <div class="slot-desc">
+            <code>J_Entrez.txt</code>（约 10 MB，公开数据）。PubMed 检索结果只显示期刊缩写，
+            有这份映射才能在列表页准确识别期刊。下载：
+            <a href="https://ftp.ncbi.nlm.nih.gov/pubmed/J_Entrez.txt" target="_blank" rel="noopener noreferrer">ftp.ncbi.nlm.nih.gov/pubmed/J_Entrez.txt</a>
+          </div>
+          <div class="slot-file" id="nameNlm">未选择</div>
+        </div>
+        <button type="button" class="btn" data-pick="fileNlm">选择文件</button>
+      </div>
+
+      <div class="row labels">
+        <label class="field">
+          <span>影响因子标注</span>
+          <input type="text" id="ifYear" placeholder="JCR 2025">
+        </label>
+        <label class="field">
+          <span>分区标注</span>
+          <input type="text" id="casYear" placeholder="中科院分区表 2026">
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>第二步：合并并启用</h2>
+      <div class="row">
+        <button type="button" class="btn primary" id="build">开始合并</button>
+        <button type="button" class="btn" id="useSample">恢复示例数据</button>
+        <button type="button" class="btn danger" id="clearCustom">清除自定义数据</button>
+      </div>
+      <div class="summary" id="summary" hidden></div>
+      <p class="tip" id="tip"></p>
+    </section>
+
+    <section class="card">
+      <h2>说明</h2>
+      <ul class="list">
+        <li>期刊按 ISSN 优先匹配，其次按刊名（忽略大小写、标点与 <code>&amp;</code>）。</li>
+        <li>JCR 与分区表可以只提供其一：只有影响因子时，分区徽章不显示，反之亦然。</li>
+        <li>合并结果保存在本机浏览器（<code>chrome.storage.local</code>），随时可清除。</li>
+        <li>数据版权归原权利人，请勿把生成的数据文件再分发给他人。</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="../common/util.js"></script>
+  <script src="../common/merge.js"></script>
+  <script src="setup.js"></script>
+</body>
+</html>

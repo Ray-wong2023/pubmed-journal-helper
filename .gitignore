@@ -1,0 +1,24 @@
+# licensed datasets — never commit
+_research/
+extension/data/journals.json
+
+# build output
+dist/
+tools/__pycache__/
+__pycache__/
+*.pyc
+
+# agent / hook state
+.mimosa/
+**/.mimosa/
+
+# tests
+_test/node_modules/
+_test/package-lock.json
+_test/*.log
+_test/debug-*.js
+_test/shot-*.png
+
+# OS
+.DS_Store
+Thumbs.db

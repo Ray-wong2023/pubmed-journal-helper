@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>PubMed 期刊助手</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <div class="brand">
+      <img src="../../icons/icon32.png" alt="">
+      <div>
+        <div class="title">PubMed 期刊助手</div>
+        <div class="sub" id="dataSource">本地数据</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="current" id="current">
+    <div class="hint">正在读取当前页面…</div>
+  </section>
+
+  <section class="toggles" id="toggles">
+    <label><input type="checkbox" data-key="showIF"> 影响因子</label>
+    <label><input type="checkbox" data-key="showJCR"> JCR 分区</label>
+    <label><input type="checkbox" data-key="showCAS"> 中科院分区</label>
+    <label><input type="checkbox" data-key="showTop"> Top 期刊</label>
+    <label><input type="checkbox" data-key="showReview"> 综述标记</label>
+    <label><input type="checkbox" data-key="showWarn"> 预警标记</label>
+    <label><input type="checkbox" data-key="showCitations"> 引用数</label>
+    <label><input type="checkbox" data-key="showMissing"> 未收录提示</label>
+  </section>
+
+  <footer class="foot">
+    <button type="button" id="openOptions">设置</button>
+    <button type="button" id="openNotes">文献库</button>
+    <span class="ver" id="version"></span>
+  </footer>
+
+  <script src="../common/util.js"></script>
+  <script src="../common/settings.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
