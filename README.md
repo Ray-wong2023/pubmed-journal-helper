@@ -111,6 +111,8 @@ node e2e.js      # 真实 Chromium 加载扩展，拦截 pubmed 域名返回本�
 端到端测试覆盖：徽章内容与位置、排序、筛选、详情面板、笔记保存、高亮、CSV 补丁导入、
 数据导入向导、设置页、弹窗，并输出 `shot-*.png`。
 
+CI 示例见 `ci/tests.yml.example`（复制到 `.github/workflows/` 即可启用）。
+
 ## 已知限制
 
 - 只作用于 `https://pubmed.ncbi.nlm.nih.gov/*`。

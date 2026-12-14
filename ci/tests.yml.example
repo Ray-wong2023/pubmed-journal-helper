@@ -1,0 +1,35 @@
+# Rename to .github/workflows/tests.yml to enable CI.
+# (Kept as an example because pushing workflow files requires a token
+#  with the `workflow` scope.)
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run unit tests
+        run: node _test/unit.js
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build public package
+        run: python tools/package.py --public
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pubmed-journal-helper
+          path: dist/*.zip
