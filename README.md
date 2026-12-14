@@ -49,6 +49,8 @@ Chrome / Edge（Chromium 内核 94+）：
 
 所有解析都在浏览器里完成，文件不会离开本机。详见 [DATA.md](DATA.md)。
 
+![数据导入向导](docs/shot-setup.png)
+
 ## 数据从哪来
 
 | 文件 | 内容 | 获取方式 |
