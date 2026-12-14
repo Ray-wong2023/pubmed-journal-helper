@@ -22,3 +22,6 @@ _test/shot-*.png
 # OS
 .DS_Store
 Thumbs.db
+
+# local secrets
+.token
