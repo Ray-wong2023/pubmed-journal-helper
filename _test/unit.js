@@ -4,7 +4,17 @@ const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
 
-const ROOT = path.resolve(__dirname, '..');
+const ROOT = path.dirname(__dirname);
+
+/** Resolve a path and refuse anything that escapes the repository root. */
+function insideRepo(...parts) {
+  const full = path.resolve(ROOT, ...parts);
+  const rel = path.relative(ROOT, full);
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) {
+    throw new Error('path escapes repository: ' + full);
+  }
+  return full;
+}
 
 // Share one namespace between util.js (uses `window`) and db.js (uses `self`).
 global.window = global;
@@ -45,8 +55,8 @@ eq('normAbbr strips dots', SS.normAbbr('Nat. Commun.'), 'nat commun');
 eq('normTitle folds &', SS.normTitle('Cell Death & Disease'), 'cell death and disease');
 
 /* ---- DB resolution ---- */
-const fullPath = path.join(ROOT, 'extension/data/journals.json');
-const samplePath = path.join(ROOT, 'extension/data/sample-journals.json');
+const fullPath = insideRepo('extension/data/journals.json');
+const samplePath = insideRepo('extension/data/sample-journals.json');
 const dataPath =
   process.env.SS_DATA === 'sample'
     ? samplePath
